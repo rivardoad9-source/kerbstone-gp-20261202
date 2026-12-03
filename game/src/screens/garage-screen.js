@@ -99,17 +99,17 @@ export function drawGarage(ctx, g, W, H, time) {
   const rx = 760;
   text(ctx, 'PICK A CIRCUIT', rx, 146, 15, MUTED);
   CUPS.forEach((cup, ci) => {
-    const y = 158 + ci * 128;
+    const y = 158 + ci * 112;
     text(ctx, cup.name.toUpperCase(), rx, y + 16, 15, ci === g.cup ? '#ffd23f' : INK, '900');
     text(ctx, cup.blurb, rx + 150, y + 16, 12, MUTED, 'normal');
     cup.tracks.forEach((id, ti) => {
       const x = rx + ti * 164;
-      const yy = y + 26;
+      const yy = y + 22;
       const sel = ci === g.cup && ti === g.track;
       const spec = trackById(id);
       ctx.fillStyle = sel ? '#24304a' : '#1a2030';
       ctx.beginPath();
-      ctx.roundRect(x, yy, 156, 96, 10);
+      ctx.roundRect(x, yy, 156, 86, 10);
       ctx.fill();
       if (sel) {
         ctx.strokeStyle = '#ffd23f';
@@ -118,20 +118,20 @@ export function drawGarage(ctx, g, W, H, time) {
       }
       const mm = g.thumbs.get(id);
       ctx.save();
-      ctx.translate(x + 26, yy + 4);
+      ctx.translate(x + 26, yy + 2);
       ctx.strokeStyle = sel ? '#ffd23f' : '#d9d4c7';
       ctx.lineWidth = 3.5;
       ctx.lineJoin = 'round';
       ctx.stroke(mm.path);
       ctx.restore();
-      text(ctx, spec.name, x + 10, yy + 86, 13, INK);
-      text(ctx, `${(g.lengths?.[id] ?? 0).toFixed(2)} km`, x + 146, yy + 86, 11, MUTED, 'bold', 'right');
-      g.hits.push({ x, y: yy, w: 156, h: 96, act: () => { g.cup = ci; g.track = ti; } });
+      text(ctx, spec.name, x + 10, yy + 78, 13, INK);
+      text(ctx, `${(g.lengths?.[id] ?? 0).toFixed(2)} km`, x + 146, yy + 78, 11, MUTED, 'bold', 'right');
+      g.hits.push({ x, y: yy, w: 156, h: 86, act: () => { g.cup = ci; g.track = ti; } });
     });
   });
 
   // Buttons.
-  const by = H - 150;
+  const by = H - 176;
   const button = (x, w, label, sub, act, primary) => {
     ctx.fillStyle = primary ? '#c8102e' : '#24304a';
     ctx.beginPath();

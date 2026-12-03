@@ -76,6 +76,7 @@ function main() {
   const input = createInput(canvas, W, H);
   const audio = createAudio();
   const game = newGame();
+  window.__kerbstone = game; // read-only handle for play-testing from the console
   const timestep = createFixedTimestep((dt) => {
     const world = game.world;
     world.step(dt, input.driving());
