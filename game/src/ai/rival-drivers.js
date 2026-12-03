@@ -44,7 +44,8 @@ export function driveRival(e, track, line, pull, time) {
   const steer = Math.max(-1, Math.min(1, angleDiff(want, car.heading) * 2.6 - car.driftAngle * 0.6));
 
   const brakeAhead = Math.max(0, Math.round((10 - rival.brakeBias) / SAMPLE_STEP));
-  const target = Math.min(profile[(proj.index + brakeAhead) % n], profile[proj.index]) * rival.pace * pull;
+  // Never ask for more than 99% of the grip limit: past it the car slides wide instead of going faster.
+  const target = Math.min(profile[(proj.index + brakeAhead) % n], profile[proj.index]) * Math.min(0.99, rival.pace * pull);
   let throttle = 0;
   let brake = 0;
   if (speed < target - 0.4) throttle = 1;

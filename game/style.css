@@ -1,0 +1,23 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #07090e;
+  overflow: hidden;
+}
+
+#stage {
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100vh;
+}
+
+#game {
+  display: block;
+  width: min(100vw, calc(100vh * 1.6));
+  height: auto;
+  aspect-ratio: 16 / 10;
+  image-rendering: auto;
+  cursor: pointer;
+}
